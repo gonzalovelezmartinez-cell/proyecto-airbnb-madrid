@@ -1,0 +1,17 @@
+1. Trabajo por lotes frente al notebook
+   17 peticiones · mismo estado y mismo marcado que el notebook · diferencia máxima de puntuación: 1.11e-16 · OK
+
+2. API frente al notebook (POST /predict con clave)
+   17 de 17 respuestas esperadas · diferencia máxima de puntuación: 1.11e-16
+
+3. Peticiones erróneas y cómo las rechaza la API
+   | Petición | Código | Respuesta de la API |
+   |---|---|---|
+   | sin clave de API | 401 | Clave de API ausente o no válida (cabecera X-API-Key). |
+   | clave de API incorrecta | 401 | Clave de API ausente o no válida (cabecera X-API-Key). |
+   | barrio que no existe | 422 | datos no válidos: neighbourhood_cleansed: barrio desconocido (no está en la tabla de consulta) |
+   | días disponibles fuera de rango (400) | 422 | datos no válidos: availability_365: fuera de rango (0 a 365) |
+   | campo que no existe en el contrato | 422 | nombre_del_anfitrion: Extra inputs are not permitted |
+   | texto en un campo numérico | 422 | accommodates: Input should be a valid number, unable to parse string as a number |
+   | anuncio fuera de alcance (3 días disponibles) | 422 | fuera de alcance: menos de 30 días disponibles al año: el modelo no se ha entrenado con estos anuncios |
+   | falta un campo obligatorio | 422 | room_type: Field required |

@@ -1,0 +1,2 @@
+# El resto de paquetes (scikit-learn, pandas, fastapi, uvicorn, streamlit, joblib, httpx, plotly) ya está en el entorno del curso.
+pyarrow  # lee y escribe lookup.parquet
